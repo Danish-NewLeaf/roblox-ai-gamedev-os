@@ -1,0 +1,19 @@
+# OS & Editor Noise
+.DS_Store
+Thumbs.db
+desktop.ini
+*.tmp
+*.bak
+*.swp
+.vscode/
+.idea/
+
+# Python / Script Scratch
+__pycache__/
+*.pyc
+.venv/
+
+# Roblox Binary / Staging Outputs (if added locally)
+*.rbxl.lock
+*.rbxlx.lock
+staging/

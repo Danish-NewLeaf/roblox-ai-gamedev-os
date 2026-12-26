@@ -1,0 +1,79 @@
+# 2026 Roblox AI Game Development Tech Radar
+
+- **Last Verified:** `2026-12-26` | **Next Mandatory Calendar Audits:** `2027-01-19` (Asset Versioning), `2027-02-18` (R15 `AnimationConstraint` cutoff)
+- **Governance Rule:** No `L0-Claimed` tool or social clip may enter **`ADOPT`** without `L2` primary docs/code or `L1` multi-source production corroboration. When a technique is superseded, move it to **`HOLD`** with its exact replacement and log the change in [changelog.md](./changelog.md).
+
+---
+
+## Ring 1: `ADOPT` — Default Production Standards (Battle-Tested, High ROI, Safe Today)
+
+| Domain | Tool / Framework / Engine API | Verification | 1-Line Production Justification | Replaces |
+| :--- | :--- | :---: | :--- | :--- |
+| **Studio MCP** | **Official Built-In Roblox Studio MCP** (`51` tools, `17` native skills, `open_cloud_invoke`) | `L3` | 1:1 Studio Assistant parity, stateless `studio_id`, `video_capture`, keyless Open Cloud with zero external bridge rot. | `Roblox/studio-rust-mcp-server`, `boshyxd/robloxstudio-mcp`, vibe wrappers |
+| **Coding Agent** | **Claude Code** (`Fable 5` / `Opus 4.6`) + **Gemini (`3.1 Pro` / `3.5 Flash`)** / **Cursor** | `L2` | Leads `Roblox/open-game-eval` (50.34% Pass@1 / 64.67% Debug); disjoint top-5 strengths (union 58/84 vs 27/84) reward role routing. | Copy-paste web chats, single-shot Studio Assistant refactors |
+| **Disk Sync** | **Native Script Sync** (Tier 1) / **Rojo** (Tier 2+, `2,018★`) | `L2` | Enforces single-writer Git source of truth with instant diffs & rollback; eliminates Studio MCP split-brain overwrites. | Concurrent Rojo+MCP script writes, Argon on Team Create |
+| **Static Exoskeleton** | **Rokit** + **`luau-lsp`** + **Selene** + **StyLua** + **Lune** (`1,038★`) | `L2` | Sub-second deterministic type, lint, format, and unit-test gate before Studio opens. *(Quarantine giant static data tables with `--!nocheck` to prevent 14 GB solver crash.)* | Blind vibe-coding straight into Play Mode |
+| **Networking IDL** | **Blink** (`213★`, pure Luau) *or* **Zap** (`194★`, Rust CLI) | `L2` | Single-file typed buffer IDL compiles out RemoteEvent tuple drift, exploit payloads, and serialization bloat. | Untyped `RemoteEvent:FireServer(...)` tuples, GUID handshakes |
+| **Persistence & Hygiene** | **ProfileStore** + **Trove/Janitor** + **RTBF Key Pattern (`User_{UserId}` + `{UserId}` metadata)** | `L3`/`L2` | Eliminates DataStore duplicate-save exploits, `:Connect()` leaks, and manual GDPR deletion pipelines. | Raw `DataStore:SetAsync`, naked `:Connect()`, username/GUID keys |
+| **Procedural & 3D** | **`ProceduralModel`** + **Paid Meshy 7.x** + **`blender_blender` MCP** + **`MeshId` Instancing** | `L3`/`L2` | `0 ms/frame` parametric builds (`ProceduralModel`); Meshy delivers 82–86% quads; Blender enforces `<=4k` prop tris, `256–512px` OpenGL `+Y` bakes, and `Box`/`Hull` colliders. | Raw un-decimated AI meshes, 4K `generate_texture(Quality)`, `PreciseConvexDecomposition` |
+| **Characters & Rigs** | **`AnimationConstraint` + `BallSocketConstraint` + `ImprovedAnimationConstraint`** | `L3`/`L2` | Mandatory R15 standard (**hard no-opt-out cutoff Feb 18, 2027**); unifies animations and physics ragdolls. *(Avoid `UseFixedSimulation` + per-frame `Transform` writes until `#5011479` patched.)* | R15 `Motor6D` `C0`/`C1` edits & `IsA("Motor6D")` checks |
+| **Input & Presence** | **Input Action System (`InputContext`/`InputAction`/`InputBinding`) + `PreferredInput`**; **`Player.Presence == Connected` + `LoadCharacterAsync()`** | `L3` | Unified cross-platform bindings; `Presence == Connected` prevents mobile F2P pre-roll ads from breaking tutorials/rounds. | `ContextActionService`, `TouchEnabled` sniffing, `PlayerAdded` round starts |
+| **Audio & Visuals** | **Pooled Modular Audio API (`AudioPlayer` -> `AudioPitchShifter` -> `Wire` -> `AudioEmitter`)**; **Paid ElevenLabs SFX + Stable Audio**; **Unified Lighting (`Realistic`/`Soft`)** | `L3`/`L2` | Real acoustic occlusion/reverb + clean commercial licensing *(strictly pool/destroy idle emitters — 5k idle = 12ms/frame; upload `>6s` to Group ID)*. | Legacy `Sound`/`SoundGroup` for acoustic/voice routing, free-tier AI audio, grey-box lighting |
+| **Animation & UI** | **Cascadeur Indie (`~$99/yr`)** + **`auto_setup_avatar`** + **Figma MCP -> `Roblox_Studio:upload_image`** + **9-Slice `SliceCenter` + `UDim2.fromScale`** | `L3`/`L2` | `AutoPhysics` + Direct Roblox R15 export kills floaty AI mocap; Figma MCP pipes straight to `rbxassetid://` (`"Image"` type) with zero mobile `Offset` breakage. | Raw uncleaned mocap, pixel `Offset` GUIs, full-screen `CanvasGroup`s |
+| **Mesh & Terrain Perf** | **`EditableMesh` Batching + Parallel Queries** (GA Sep 2026) + **`Terrain:SetMaterialSlot()`** (62 slots) | `L3`/`L2` | Up to 8× faster bulk updates (640k animated grass blades @ 105 FPS via 1 shared instanced mesh); multi-biome terrain without global overrides. | Per-vertex Luau loops, `SetBaseMaterialOverride` |
+| **Social, Safety & Cloud** | **Party API (`Player.PartyId`, `TeleportAsync`)**; **Active `OrderedDataStore` Leaderboards**; **`TextService:FilterStringAsync` + `PolicyService`**; **Keyless `open_cloud_invoke`** | `L3`/`L2` | Zero-backend parties/leaderboards, mandatory safety & odds compliance, 350+ Dec 2026 Open Cloud endpoints (`"Image"` upload, Thumbnail `update` only). | `TeleportPartyAsync`, `Chat:FilterStringForBroadcast`, `"Decal"` uploads, Thumbnail `create` |
+| **Growth & LiveOps** | **`AnalyticsService` (`<=100` SKUs)** + **`ConfigService`** + **Roblox Moments** + **5-Angle Zero-Intro Short-Form Seeding + Creator Codes** | `L2`/`L1` | Closed-loop economy/retention telemetry, restart-free canary flags, and 1-tap Join clip acquisition beating the 28-day / `<60s` bounce filter. | Passive publish-and-pray, cold ads under 3–5% D1 |
+
+---
+
+## Ring 2: `TRIAL` — High-Leverage Tools with Known Sharp Edges (Deploy When Stage Demands It)
+
+| Domain | Tool / Framework / Engine API | Verification | Leverage & Mandatory Caveat | Safer Fallback |
+| :--- | :--- | :---: | :--- | :--- |
+| **Headless Chaos CI** | **`Intelfy-Co/rbx-headless`** (`v0.6.1`, MIT Rust, `108★`) | `L2` | **34 ms median** (82× faster than Studio), 100% `0.751.0` API parity, DataStore/MemoryStore/Http fault injection, 18-tool time-travel MCP (`16` snapshots). `TRIAL` solely due to pre-1.0 maturity. | `Lune` + Studio MCP playtest |
+| **Headless Studio** | **Headless Roblox Studio MCP** (`ZHeadlessDaemon` Early Access, Dec 18, 2026) | `L2` | **-58–59% RAM** (`~1.4 GiB` vs `~3.4 GiB`) & parallel 1-place/process workers; disables Undo, `DeviceEmulators`, `GetSecret`, `TeleportService`; Win/Mac only; 30s TC reopen wait. | Desktop Studio Built-In MCP |
+| **Multi-Peer Debug** | **`Chrrxs/robloxstudio-mcp`** (`459★`, MIT, `51` tools) | `L2` | 1–8 peer `multiplayer_playtest`, live `require`-cache `eval_server_runtime`/`eval_client_runtime`, non-pausing logpoints, `capture_device_matrix`, Linux/Wine, `--defer-tools`. | Official Built-In Studio MCP |
+| **Studio-First Sync** | **`Ransomwave/azul`** (`152★`, Dec 2026) | `L2` | Studio-as-truth two-way sync into Git JSON + Rojo-compatible `sourcemap.json`; use *only* for 3D-heavy teams that reject disk-first Rojo. | Rojo or Script Sync |
+| **Code Ecosystem** | **`Pesde`** (`143★`); **`Jecs`** (`492★`); **`Vide` + `Charm`** (`380★`/`283★`) *or* **`react-lua`** (`590★`) | `L2` | `Pesde` unifies Roblox+Lune packages; `Jecs` gives Lune-testable ECS for complex combat/RPGs; `Vide+Charm` cuts LLM context (`react-lua` leverages React priors). Skip on Tier 1. | `Wally`, modular Luau tables, native `ScreenGui` |
+| **Server Authority** | **`Workspace.AuthorityMode = Server` (`NextGenerationReplication`)** | `L3`/`L2` | Cheat-proof prediction + `CTRL+SHIFT+F6` Visualizer, **BUT** 4× bandwidth (60Hz, `150+ KB/s` @ 12p), `<50`-char static attrs, `+1`-frame `stepAnimation` shift, **`ClampMagnitudeToOne` NOT server-clamped**, R6 broken. Greenfield R15 competitive only. | Server-validated `Blink`/`Zap` remotes |
+| **Engine Betas** | **Character Controller Library (`AvatarAbilities`)**; **Animation Graphs**; **`SLIM` (`EnableSLIMAvatars`)** | `L3`/`L2` | CCL breaks R6+SA & disables mouse-lock; AnimGraphs fail negative-Y `Blend2D` (remap `[0, 1]`) & lack IK; SLIM silently skips avatars mutated by `StarterCharacterScripts`. | `ControllerManager`, `Animator`, manual LOD/streaming |
+| **Native Runtime Gen** | **Cube 4D (`GenerateModelAsync` / `CubePart`)**; **Native `TextGenerator`**; **`GeometryService:FragmentAsync`** | `L2` | CubePart is rigid-only & Studio gen risks dev account bans; `TextGenerator` breaks `JSONSchema` (`#4592233`) & Extended Interactions forces 17+ Restricted; `FragmentAsync` never serializes. | Blender assets; 4-tier Edge Proxy; static breakup meshes |
+| **External Runtime AI** | **Self-Hosted `Roblox Guard 1.0` (`Llama-3.1-8B`)** + **4-Tier Cloudflare Edge Proxy** | `L2` | Mandatory *only* if shipping external LLM NPCs: **79.6% F1** (vs Llama Guard 3's 3.5%), cuts 50k CCU bill **95–99%** (`$227K -> $2.2K–$10.9K/mo`). Adds ~870 ms GPU latency unless overlapped. | Tier-0 Luau FSM or native `TextGenerator` |
+| **Specialist Asset Tools** | **Tripo 3.1**, **Hunyuan3D 3.x** (open weight), **TRELLIS.2** (local), **Rodin 2.5**, **DeepMotion/Rokoko/Move.ai**, **Suno (Paid + DAW)**, **Recraft/Ideogram/Scenario (Paid)** | `L2`/`L1` | Adopt only the 1–2 paid specialists needed for your art bible; always pass 3D through Blender MCP and audio through DAW post-processing. | Paid Meshy 7.x + `ProceduralModel` + Paid ElevenLabs |
+| **Cloud CI & Docs RAG** | **Open Cloud Luau Execution**; **`n4tivex/mcp-roblox-docs`** & **`EL4CTEO/roblox-devforum-mcp`**; **Agent Skill Packs (`EL4CTEO`/`MSayib`)** | `L2` | Open Cloud Luau has an undocumented **`~30 tasks/hr` owner-wide cap** (batch into 1 task/commit on isolated CI account); Docs/DevForum MCPs supplement `rbx-docs-search`. | `rbx-headless` / `Lune` CI; this thin Router Skill + `rbx-docs-search` |
+
+---
+
+## Ring 3: `ASSESS` — 2027 Horizon & Research Watchlist (Zero Production Dependency Today)
+
+| Tool / Tech | Verification | Current Blocker / Scope | Promotion Trigger |
+| :--- | :---: | :--- | :--- |
+| **Orthographic Camera (`ProjectionType = Orthographic`)** | `L3` | Studio Beta only — cannot ship in live published experiences yet. | GA flip in published places |
+| **Asset Versioning URIs (`rbxassetid://1234&version=3`)** | `L2` | Ships Jan 19 / Feb 17, 2027; bare IDs freeze at v1 forever (`GetLatestVersionUriAsync` required). | Jan–Feb 2027 rollout |
+| **World Labs Marble & HunyuanWorld 1.0 `.GLB` Bridge** | `L2` | High-friction 64×64-stud Blender chunking (`<=18k` tris/tile) + delighting; best for vistas/skyboxes. | Automated tiled Roblox importer |
+| **DeepMind Genie 3/4, Decart Oasis & Raw 3DGS Splats** | `L2` | Video/pixel-locked (no mesh export) or blocked by zero custom fragment shaders on Roblox. | Native Roblox splat/shader primitives |
+| **Roblox Build (Mobile Prompt-to-Game, Dec 8, 2026)** | `L2` | Consumer 9+ mobile ideation tool defaulting to 16+ audience gate until reviewed. | Studio export & commercial parity |
+| **Tree-Sitter AST Symbol-Slicing MCP** | `L0`/`L1` | Huge promise (`-93%` / `2.1M` tokens saved on 164k-token repo), awaiting standardized OSS Luau release. | Maintained MIT Luau AST MCP |
+| **Parallel Multi-Agent Write Swarms** | `L1` | Concurrent Studio writers race & corrupt state; enforce sequential Read-Only QA -> Single Fixer today. | Transactional MCP locking/branching |
+| **`Fusion` (pre-1.0), `Matter`, `ECR`, `ByteNet`, `Kaedim`, `Sparc3D`, `Luma`** | `L2`/`L1` | Redundant vs simpler winners (`Vide`/`Charm`, `Jecs`, `Blink`/`Zap`, Meshy+Blender) or API churn. | `Fusion` 1.0 GA or studio outsource budget |
+
+---
+
+## Ring 4: `HOLD` — Deprecated, Archived, Unsafe, or Margin/Account Killers (Do Not Use)
+
+| Demoted Item | Verification | Why It Is `HOLD` (Verified Evidence) | Exact Replacement |
+| :--- | :---: | :--- | :--- |
+| **`Roblox/studio-rust-mcp-server`** & **`boshyxd/robloxstudio-mcp`** | `L2` | Officially **archived** Apr 3, 2026 (`515★`) & Jun 6, 2026 (`511★`). | **Official Built-In Studio MCP** (or `Chrrxs/robloxstudio-mcp`) |
+| **`Hawknet` (Obfuscated MCP Plugin)** | `L2` | Paid off-store plugin caught running obfuscated `loadstring`/`getfenv`/`require` + unsigned binaries (`#4308613`). | **Official Built-In Studio MCP** |
+| **Thin Credit Wrappers** (`RoCode`, `Ropilot`, `Rebirth`, `PromptBlox`, `SuperbulletAI`) | `L1` | Credit markups, zero Git/type gates, "80/20 wall" spaghetti & remote exploits. | **Claude Code / Cursor + Script Sync or Rojo + Built-In Studio MCP** |
+| **Mislabeled Tools** (`Rosebud AI`, `Turnstone`, `BloxBench`) | `L2` | `Rosebud` = web runtime (no Roblox export); `Turnstone` = YC PM app; `BloxBench` = unverified. | Studio MCP + Luau; Git + `CLAUDE.md`; **`Roblox/open-game-eval`** |
+| **`GenerationService:GenerateMeshAsync`** | `L2` | Hard deprecated March 18, 2026 (`#4331818`). | **`GenerationService:GenerateModelAsync(inputs, schema)`** |
+| **R15 `Motor6D` `C0`/`C1` Edits & `IsA("Motor6D")`** | `L3`/`L2` | **Forced removal Feb 18, 2027 (no opt-out)** (`#5011479`). | **`AnimationConstraint` + `BallSocketConstraint` + `IKControl`** |
+| **`ContextActionService:BindAction()`** & **`TouchEnabled` UI Sniffing** | `L3` | Sunsetting; `TouchEnabled` misfires on touch laptops/hybrid devices. | **`InputContext`/`InputAction` + `UserInputService.PreferredInput`** |
+| **`TeleportPartyAsync`** & **Legacy `Sound` (for acoustics/voice)** | `L3` | Deprecated teleport; legacy `Sound` lacks `Wire` fan-out, occlusion & voice routing. | **`Player.PartyId` + `TeleportAsync`**; **Modular Audio API** |
+| **Legacy Luau & Engine Anti-Patterns** (`wait`/`spawn`/`delay`, `Humanoid:LoadAnimation`, `Player:LoadCharacter`, `Chat:FilterStringForBroadcast`, `StreamingMesh`, `SetBaseMaterialOverride`, `SetNetworkOwner` anti-cheat, GUID remote keys) | `L3`/`L2` | Deprecated, leaky, or trivially bypassed via GC/upvalue/remote-spy scraping. | `task.*`, `Animator:LoadAnimation`, `LoadCharacterAsync`, `TextService:FilterStringAsync`, `SLIM`, `Terrain:SetMaterialSlot`, server-validated `Blink`/`Zap` or tuned Server Authority |
+| **Argon on Team Create** & **`rbx-mcp-hub` (with Official MCP)** | `L2` | Argon+TC confirmed truncating scripts (`"hello"`->`"hell"`, `#3775272`); `rbx-mcp-hub` superseded by native `studio_id`. | **Rojo** / **Script Sync** / **Azul**; native `list_roblox_studios` |
+| **Free-Tier Commercial AI Assets & Udio** | `L1`/`L2` | Free tiers of Tripo, Suno (locked-at-birth!), ElevenLabs, Cascadeur, Scenario, Luma, Recraft, Sloyd ban commercial monetization; Udio disabled downloads. | Paid commercial tiers (**Meshy**, **ElevenLabs**, **Stable Audio**, **Cascadeur Indie**) + receipts |
+| **Experimental Studio AI Gen on Main DevEx Account** | `L1` | 4 independent Reddit permanent account terminations from hidden `"Studio Assistant Source Image"` auto-uploads (`1xc9xjc`, `#4890084`). | Offline local gen / isolated staging account + Blender visual QA -> Group upload |
+| **Raw 4K `generate_texture(Quality)`, High-Poly AI Meshes & `PreciseConvexDecomposition`** | `L3`/`L2` | Single 4K 4-map `SurfaceAppearance` burns `~89.5 MB` VRAM (`64×` 512px) -> mobile OOM & blurry mip locks. | **Blender MCP**: `<=4k` prop, `256–512px` (`1024px` hero max) OpenGL `+Y`, `Box`/`Hull` |
+| **Generic Guardrails (`Llama Guard 3` `3.5% F1`, `WildGuard` `15.1%`, `NemoGuard` `23.6%`), `RoLLM`, Unbounded Chat Boxes, Full-Screen `CanvasGroup`s** | `L2`/`L1` | Miss 75–96% of Roblox bans; `RoLLM` OOMs mobile; custom chat triggers `⏱️⏱️⏱️` & 17+ Restricted lock; full-screen `CanvasGroup`s blur/vanish on mobile. | Native `TextGenerator` or **`Roblox Guard 1.0` (`79.6% F1`)** + `TextChatService` + `TextService:FilterStringAsync`; plain `Frame`s + 9-slice |
