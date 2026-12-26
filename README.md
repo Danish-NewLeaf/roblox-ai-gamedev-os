@@ -35,7 +35,7 @@ Instead of filing links by website ("Reddit links", "YouTube links"), every insi
 | **Get the big breakthrough picture ("What have I not imagined yet?")** | [ENLIGHTENMENT.md](./ENLIGHTENMENT.md) (12 Revolutionary Paradigm Shifts) |
 | **Pick the right tools & kill deprecated/archived traps** | [radar/tech-radar.md](./radar/tech-radar.md) |
 | **Check 2026 engine APIs, Server Authority diet, & Feb 2027 cutoffs** | [kb/01-engine-2026-radar-and-paradigms.md](./kb/01-engine-2026-radar-and-paradigms.md) |
-| **Wire Claude Code / Cursor / Antigravity + Studio MCP + Script Sync / Rojo / Azul** | [kb/02-agentic-coding-mcp-and-sync.md](./kb/02-agentic-coding-mcp-and-sync.md) |
+| **Wire Antigravity / Cursor / Claude Code + Studio MCP + Script Sync / Rojo / Azul** | [kb/02-agentic-coding-mcp-and-sync.md](./kb/02-agentic-coding-mcp-and-sync.md) |
 | **Design bulletproof Luau architecture (`Blink`/`Jecs`/`Vide`/`ProfileStore`)** | [kb/03-luau-architecture-exoskeleton.md](./kb/03-luau-architecture-exoskeleton.md) |
 | **Build the 5-Tier 3D/4D/Blender/EditableMesh/SLIM/World-Model pipeline** | [kb/04-generative-3d-4d-and-blender-pipeline.md](./kb/04-generative-3d-4d-and-blender-pipeline.md) |
 | **Master Animation, Spatial Audio, Figma-MCP Style-Lock UI & VFX Juice** | [kb/05-animation-audio-ui-vfx-polish.md](./kb/05-animation-audio-ui-vfx-polish.md) |
@@ -45,7 +45,7 @@ Instead of filing links by website ("Reddit links", "YouTube links"), every insi
 | **Inspect all verified sources across all 12 channels** | [radar/sources-matrix.md](./radar/sources-matrix.md) |
 
 ### Ready-to-Run Executable Playbooks (`playbooks/`)
-- [solo-mvp-sprint.md](./playbooks/solo-mvp-sprint.md) — Day-1 (Tier 1 48h MVP) -> Week-2 (Tier 2 Commercial Indie) bootstrap with copy-paste `rokit.toml`, `scripts/check.ps1`, and starter `CLAUDE.md`.
+- [solo-mvp-sprint.md](./playbooks/solo-mvp-sprint.md) — Day-1 (Tier 1 48h MVP) -> Week-2 (Tier 2 Commercial Indie) bootstrap with copy-paste `rokit.toml`, `scripts/check.ps1`, and starter `AGENTS.md`.
 - [asset-factory-pipeline.md](./playbooks/asset-factory-pipeline.md) — Runnable `blender_blender` Python cleanup & OpenGL `+Y` Cycles baking pipeline -> Open Cloud upload -> `AssetCatalog` instancing + account air-gap.
 - [autonomous-qa-loop.md](./playbooks/autonomous-qa-loop.md) — Closed-loop Read-First -> `rbx-headless` chaos gate -> Studio MCP / `Chrrxs` multi-peer / Dual-Oracle VLM -> OTA recovery & mobile smoke gate.
 - [feb-2027-migration-audit.md](./playbooks/feb-2027-migration-audit.md) — Concrete grep queries & Luau fixes for the **Feb 18, 2027 `AnimationConstraint` cutoff** and **Jan–Feb 2027 Asset Versioning freeze**.
@@ -59,7 +59,7 @@ Do **not** turn on every tool on Day 1. Match your stack strictly to your curren
 
 | Stage | Turn ON Immediately | Explicitly SKIP Until Next Stage |
 | :--- | :--- | :--- |
-| **Tier 1: Solo Rapid Prototype (48h Jam)** | Claude Code/Cursor + **Native Script Sync** + **Built-In Studio MCP** + plain `--!strict` modules + `ProceduralModel` + Unified Lighting + `UDim2.fromScale` + `<20s` first action | Rojo, Rokit, Pesde, Blink/Zap, Jecs, Vide/Charm, Server Authority, SLIM, Blender Cycles baking, Open Cloud CI, `rbx-headless`, runtime LLM proxies |
+| **Tier 1: Solo Rapid Prototype (48h Jam)** | Antigravity/Cursor/Claude Code + **Native Script Sync** + **Built-In Studio MCP** + plain `--!strict` modules + `ProceduralModel` + Unified Lighting + `UDim2.fromScale` + `<20s` first action | Rojo, Rokit, Pesde, Blink/Zap, Jecs, Vide/Charm, Server Authority, SLIM, Blender Cycles baking, Open Cloud CI, `rbx-headless`, runtime LLM proxies |
 | **Tier 2: Commercial Indie Hit (1–5 Devs, DevEx)** | **Rojo** + **Rokit** + `luau-lsp` (`--!nocheck` on huge tables) + Selene + StyLua + Lune/`rbx-headless` + **Blink/Zap** + **ProfileStore** + **Trove** + Paid Meshy + **`blender_blender` MCP** + Cascadeur + Paid ElevenLabs + Figma MCP + `AnalyticsService`/`ConfigService` + Moments/5-angle seeding | Parallel write swarms, Headless Studio farms, World Labs Marble bridges, custom GPU `Roblox Guard 1.0`, Server Authority (unless greenfield competitive PvP), SLIM (unless >50p world) |
 | **Tier 3: AI-Native Studio (10k–50k+ CCU)** | **Headless Studio MCP** + `Chrrxs` multi-peer + 1× batched Open Cloud CI + **SLIM** + tuned **Server Authority** + 4-tier hybrid Runtime AI (**`Roblox Guard 1.0`**) + offline ABM economy sim + 350+ Open Cloud LiveOps | Anything in `HOLD` ([radar/tech-radar.md](./radar/tech-radar.md)) |
 

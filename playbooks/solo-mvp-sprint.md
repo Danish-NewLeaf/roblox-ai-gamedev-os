@@ -21,7 +21,7 @@ A fatal failure mode in 2026 AI Roblox development is installing Rojo, Jecs, Bli
 
 | Stage | Target Goal | Toolchain Enabled | Explicitly Skipped (YAGNI) | Graduation Trigger |
 | :--- | :--- | :--- | :--- | :--- |
-| **Tier 1: 48-Hour Solo MVP** | Ship a clean vertical slice and validate first-60s fun & D1 retention | Claude Code / Cursor + **Native Script Sync** + **Built-In Studio MCP** + Git + plain `--!strict` ModuleScripts + `ProceduralModel` + Unified Lighting + `UDim2.fromScale` | Rojo, Rokit, Pesde/Wally, Blink/Zap, Jecs/ECS, SLIM, Server Authority, external LLM NPCs | `< 25%` 30s bounce rate, `> 5%` D1 retention, `>= 8 min` avg playtime |
+| **Tier 1: 48-Hour Solo MVP** | Ship a clean vertical slice and validate first-60s fun & D1 retention | Antigravity / Cursor / Claude Code + **Native Script Sync** + **Built-In Studio MCP** + Git + plain `--!strict` ModuleScripts + `ProceduralModel` + Unified Lighting + `UDim2.fromScale` | Rojo, Rokit, Pesde/Wally, Blink/Zap, Jecs/ECS, SLIM, Server Authority, external LLM NPCs | `< 25%` 30s bounce rate, `> 5%` D1 retention, `>= 8 min` avg playtime |
 | **Tier 2: Week-2 Commercial Indie** | Harden persistence, networking, mobile perf & CI for paid traffic & scaling | **Rojo** + **Rokit** + `luau-lsp` + `Selene` + `StyLua` + `Lune` + **`rbx-headless`** + **Blink** + **ProfileStore** + **Trove** + Blender MCP + `AnalyticsService` + `ConfigService` | Headless Studio MCP, SLIM (until >50 players/large map), Server Authority (unless competitive PvP/physics), 4-tier Runtime AI | Ready for `$5–$16/day` ad seeding, Moments & 5-angle creator bursts |
 
 ---
@@ -31,13 +31,13 @@ A fatal failure mode in 2026 AI Roblox development is installing Rojo, Jecs, Bli
 ### Hours 0–2: Zero-Friction Environment & Single-Writer Sync Setup
 1. **Create an Isolated Git Repo & Place Folder:**
    - Initialize a clean repo on disk (`git init`) alongside your local `.rbxl` working place.
-   - Copy the **Starter `CLAUDE.md`** from [Section 3.3](#33-starter-repo-claudemd-single-writer--read-first--20262027-guardrails) into the repo root *before* prompting any agent.
+   - Copy the **Starter `AGENTS.md`** from [Section 3.3](#33-starter-repo-agentsmd-single-writer--read-first--20262027-guardrails) into the repo root *before* prompting any agent. *(If a teammate uses Claude Code, mirror or copy it as `CLAUDE.md`.)*
 2. **Enable Native Script Sync (Disk = Sole Code Writer):**
    - In Roblox Studio, enable **Script Sync** so Studio mirrors `ServerScriptService`, `ReplicatedStorage`, and `StarterPlayer` scripts directly to local `.luau` files on disk.
-   - *Why Script Sync beats pure-MCP on Tier 1:* Pure-MCP script editing burns massive tokens reading/rewriting large files over tool calls. Native Script Sync gives Claude Code / Cursor instant disk I/O and Git rollback with zero Rojo boilerplate.
+   - *Why Script Sync beats pure-MCP on Tier 1:* Pure-MCP script editing burns massive tokens reading/rewriting large files over tool calls. Native Script Sync gives Antigravity / Cursor / Claude Code instant disk I/O and Git rollback with zero Rojo boilerplate.
 3. **Enable Roblox Studio Built-In MCP Server (Eyes & Playtester Only):**
-   - In Roblox Studio: **Assistant** -> `...` -> **MCP Servers** -> toggle **Enable Studio as MCP server** -> connect your client (Claude Code / Cursor / Antigravity) or install `Roblox/roblox-studio-agent-plugin`.
-   - **Enforce the Single-Writer Sync Law:** Configure `CLAUDE.md` so the agent NEVER calls Studio MCP `multi_edit` or `execute_luau` to rewrite disk-synced `.luau` scripts. Studio MCP is strictly for `search_game_tree`, `inspect_instance`, 3D scene edits, `start_stop_play`, `get_console_output`, and `screen_capture`.
+   - In Roblox Studio: **Assistant** -> `...` -> **MCP Servers** -> toggle **Enable Studio as MCP server** -> connect your client (Antigravity / Cursor / Claude Code) or install `Roblox/roblox-studio-agent-plugin`.
+   - **Enforce the Single-Writer Sync Law:** Configure `AGENTS.md` so the agent NEVER calls Studio MCP `multi_edit` or `execute_luau` to rewrite disk-synced `.luau` scripts. Studio MCP is strictly for `search_game_tree`, `inspect_instance`, 3D scene edits, `start_stop_play`, `get_console_output`, and `screen_capture`.
 4. **Enforce the Account Air-Gap Firewall:**
    - Do **not** run experimental `generate_mesh`, `generate_texture`, or `store_image` calls on your primary DevEx or Group-owner account (corroborated permanent termination trap via hidden auto-uploads—see [Asset Factory Playbook](./asset-factory-pipeline.md#0-mandatory-pre-flight-account-air-gap--license-firewall)).
 
@@ -243,12 +243,12 @@ exit 0
 
 ---
 
-### 3.3 Starter Repo `CLAUDE.md` (Single-Writer + Read-First + 2026/2027 Guardrails)
+### 3.3 Starter Repo `AGENTS.md` (Single-Writer + Read-First + 2026/2027 Guardrails)
 
-Copy this concise `CLAUDE.md` (also symlink or mirror as `AGENTS.md` for Codex/Cursor/Antigravity) into every new Roblox repository:
+Copy this concise `AGENTS.md` into the root of every new Roblox repository—**Antigravity, Codex, and Cursor** auto-load it out of the box *(friends using Claude Code can copy/symlink the exact same file as `CLAUDE.md`)*:
 
 ```markdown
-# Project Engineering Rules (CLAUDE.md)
+# Project Engineering Rules (AGENTS.md)
 
 ## 1. Single-Writer Sync Law (CRITICAL)
 - **Disk (`src/` + Git) is the SOLE source of truth for all `.luau` and `.blink` code** (synced via Script Sync in Tier 1, or Rojo in Tier 2).

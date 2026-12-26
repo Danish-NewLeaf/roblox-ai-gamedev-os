@@ -56,6 +56,6 @@ Resolve paths relative to this repository root (or your local clone of the Roblo
 8. **Archived / Unsafe Tools (`HOLD`):** Never recommend `Roblox/studio-rust-mcp-server`, `boshyxd/robloxstudio-mcp`, `Hawknet`, `Argon` on Team Create, `ContextActionService`, `TeleportPartyAsync`, `Rosebud AI`, `Turnstone`, or Udio/free-tier commercial audio.
 
 ## 5. Stage Stack Quick-Picker (YAGNI Discipline)
-- **Tier 1 (48h Solo MVP):** Claude Code/Cursor + **Script Sync** + **Built-In Studio MCP** + plain `--!strict` modules + `ProceduralModel` + Unified Lighting + `UDim2.fromScale`. *(Skip Rojo/ECS/Blink/SLIM/Server Authority.)*
+- **Tier 1 (48h Solo MVP):** Antigravity/Cursor/Claude Code + **Script Sync** + **Built-In Studio MCP** + plain `--!strict` modules + `ProceduralModel` + Unified Lighting + `UDim2.fromScale`. *(Skip Rojo/ECS/Blink/SLIM/Server Authority.)*
 - **Tier 2 (Commercial Indie Hit):** **Rojo** + **Rokit** + `luau-lsp`/Selene/StyLua/`Lune`/`rbx-headless` + **Blink/Zap** + **ProfileStore** + **Trove** + Paid Meshy + **`blender_blender` MCP** + Cascadeur + Paid ElevenLabs + Figma MCP + `<20s` onboarding + `AnalyticsService`/`ConfigService` + Moments/5-angle seeding.
 - **Tier 3 (10k–50k+ CCU Studio):** Add **Headless Studio MCP** + `Chrrxs` multi-peer + batched Open Cloud CI + **SLIM** + tuned **Server Authority** + 4-tier hybrid Runtime AI (`Roblox Guard 1.0`) + ABM offline economy sim.
